@@ -16,24 +16,21 @@ Build a Crosswalk app by referring to https://crosswalk-project.org/documentatio
 
 Use RealSense Extensions
 -------------
-Get the Crosswalk RealSense extensions. You can either fetch the binary zip from a release or build them by referring to https://github.com/crosswalk-project/realsense-extensions-crosswalk/wiki/Dev-Instructions-for-Windows#building-extensions. 
+You can use npm to install RealSense extensions for Crosswalk. 
 
-In either way, you will get a `realsense_extensions` folder containing all extensions. Copy `realsense_extensions` folder to the root directory of your app.
-
-Modify `manifest.json` of your app to include the realsense extensions. And add `--use-rs-video-capture` as Crosswalk command line switch `xwalk_command_line`.
-
-For example, the final `manifest.json` of `myapp` looks like:
+For e.g., to install Depth Enabled Photography extension, go into your app's root folder and execute:
 ```
-{
-  "name": "My App",
-  "start_url": "index.html",
-  "xwalk_package_id": "com.example.myapp",
-  "xwalk_command_line": "--use-rs-video-capture",
-  "xwalk_extensions": [
-    "realsense_extensions/enhanced_photography",
-    "realsense_extensions/face",
-    "realsense_extensions/scene_perception"]
-}
+npm install crosswalk-extension-dep
+```
+
+install Scene Perception extension:
+```
+npm install crosswalk-extension-sp
+```
+
+install Face Tracking and Recognition extension:
+```
+npm install crosswalk-extension-face
 ```
 
 To learn more about RealSense JavaScript APIs. Please check out the API specifications:
